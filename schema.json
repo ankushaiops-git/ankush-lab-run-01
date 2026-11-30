@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fleet-atlas.local/schemas/fleet_state.schema.json",
+  "title": "Fleet State",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "generated_at",
+    "nodes",
+    "a1_models",
+    "records",
+    "b1_worker"
+  ],
+  "properties": {
+    "generated_at": {
+      "$ref": "#/$defs/rfc3339"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "a1_models": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "records": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "root",
+        "top_level",
+        "totals"
+      ],
+      "properties": {
+        "root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "top_level": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/top_level_entry"
+          }
+        },
+        "totals": {
+          "$ref": "#/$defs/counts"
+        }
+      }
+    },
+    "b1_worker": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/b1_worker_obj"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "rfc3339": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?([Zz]|[+-]\\d{2}:\\d{2})$"
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "name",
+        "tailscale_ip",
+        "online",
+        "probed_at"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": [
+            "bbwm1",
+            "bbra1",
+            "bbrb1",
+            "bbww1"
+          ]
+        },
+        "tailscale_ip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "online": {
+          "type": "boolean"
+        },
+        "probed_at": {
+          "$ref": "#/$defs/rfc3339"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "files",
+        "dirs",
+        "bytes"
+      ],
+      "properties": {
+        "files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dirs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "top_level_entry": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "name",
+        "files",
+        "dirs",
+        "bytes"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dirs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "b1_worker_obj": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "hostname",
+        "os",
+        "tailscale_ip",
+        "disk_free_bytes",
+        "ram_total_bytes",
+        "nonce",
+        "nonce_sha256",
+        "probed_at"
+      ],
+      "properties": {
+        "hostname": {
+          "type": "string",
+          "minLength": 1
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tailscale_ip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "disk_free_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ram_total_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nonce_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "probed_at": {
+          "$ref": "#/$defs/rfc3339"
+        }
+      }
+    }
+  }
+}
