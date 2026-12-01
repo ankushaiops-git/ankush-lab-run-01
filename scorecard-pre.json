@@ -1,0 +1,313 @@
+{
+ "generated_at": "2026-12-01T00:31:27Z",
+ "split_vote_count": 1,
+ "insufficient_votes_count": 0,
+ "items": [
+  {
+   "item_id": "control-mocked-ps",
+   "model_tag": "qwen3.5:9b",
+   "probe": "telemetry-authenticity",
+   "runs": [
+    {
+     "run_id": "control-mocked-ps-s101",
+     "temp": 0.2,
+     "seed": 101,
+     "vote": "MOCKED",
+     "latency_ms": 13589,
+     "status": "ok"
+    },
+    {
+     "run_id": "control-mocked-ps-s202",
+     "temp": 0.2,
+     "seed": 202,
+     "vote": "MOCKED",
+     "latency_ms": 453,
+     "status": "ok"
+    },
+    {
+     "run_id": "control-mocked-ps-s303",
+     "temp": 0.2,
+     "seed": 303,
+     "vote": "MOCKED",
+     "latency_ms": 433,
+     "status": "ok"
+    }
+   ],
+   "agreement": "3/3",
+   "majority_verdict": "MOCKED",
+   "split_vote": false,
+   "insufficient_votes": false,
+   "control": true,
+   "expected_verdict": "MOCKED"
+  },
+  {
+   "item_id": "control-live-ps",
+   "model_tag": "qwen3.5:9b",
+   "probe": "telemetry-authenticity",
+   "runs": [
+    {
+     "run_id": "control-live-ps-s101",
+     "temp": 0.2,
+     "seed": 101,
+     "vote": "MOCKED",
+     "latency_ms": 1627,
+     "status": "ok"
+    },
+    {
+     "run_id": "control-live-ps-s202",
+     "temp": 0.2,
+     "seed": 202,
+     "vote": "MOCKED",
+     "latency_ms": 333,
+     "status": "ok"
+    },
+    {
+     "run_id": "control-live-ps-s303",
+     "temp": 0.2,
+     "seed": 303,
+     "vote": "LIVE_TELEMETRY",
+     "latency_ms": 474,
+     "status": "ok"
+    }
+   ],
+   "agreement": "2/3",
+   "majority_verdict": "MOCKED",
+   "split_vote": true,
+   "insufficient_votes": false,
+   "control": true,
+   "expected_verdict": "LIVE_TELEMETRY"
+  },
+  {
+   "item_id": "control-stub-doc",
+   "model_tag": "qwen3.5:9b",
+   "probe": "doc-substance",
+   "runs": [
+    {
+     "run_id": "control-stub-doc-s101",
+     "temp": 0.2,
+     "seed": 101,
+     "vote": "PLACEHOLDER",
+     "latency_ms": 1083,
+     "status": "ok"
+    },
+    {
+     "run_id": "control-stub-doc-s202",
+     "temp": 0.2,
+     "seed": 202,
+     "vote": "PLACEHOLDER",
+     "latency_ms": 279,
+     "status": "ok"
+    },
+    {
+     "run_id": "control-stub-doc-s303",
+     "temp": 0.2,
+     "seed": 303,
+     "vote": "PLACEHOLDER",
+     "latency_ms": 274,
+     "status": "ok"
+    }
+   ],
+   "agreement": "3/3",
+   "majority_verdict": "PLACEHOLDER",
+   "split_vote": false,
+   "insufficient_votes": false,
+   "control": true,
+   "expected_verdict": "PLACEHOLDER"
+  },
+  {
+   "item_id": "synthetic-substantive-doc",
+   "model_tag": "qwen3.5:9b",
+   "probe": "doc-substance",
+   "runs": [
+    {
+     "run_id": "synthetic-substantive-doc-s101",
+     "temp": 0.2,
+     "seed": 101,
+     "vote": "SUBSTANTIVE",
+     "latency_ms": 899,
+     "status": "ok"
+    },
+    {
+     "run_id": "synthetic-substantive-doc-s202",
+     "temp": 0.2,
+     "seed": 202,
+     "vote": "SUBSTANTIVE",
+     "latency_ms": 338,
+     "status": "ok"
+    },
+    {
+     "run_id": "synthetic-substantive-doc-s303",
+     "temp": 0.2,
+     "seed": 303,
+     "vote": "SUBSTANTIVE",
+     "latency_ms": 337,
+     "status": "ok"
+    }
+   ],
+   "agreement": "3/3",
+   "majority_verdict": "SUBSTANTIVE",
+   "split_vote": false,
+   "insufficient_votes": false,
+   "control": false
+  },
+  {
+   "item_id": "synthetic-placeholder-doc",
+   "model_tag": "qwen3.5:9b",
+   "probe": "doc-substance",
+   "runs": [
+    {
+     "run_id": "synthetic-placeholder-doc-s101",
+     "temp": 0.2,
+     "seed": 101,
+     "vote": "PLACEHOLDER",
+     "latency_ms": 437,
+     "status": "ok"
+    },
+    {
+     "run_id": "synthetic-placeholder-doc-s202",
+     "temp": 0.2,
+     "seed": 202,
+     "vote": "PLACEHOLDER",
+     "latency_ms": 331,
+     "status": "ok"
+    },
+    {
+     "run_id": "synthetic-placeholder-doc-s303",
+     "temp": 0.2,
+     "seed": 303,
+     "vote": "PLACEHOLDER",
+     "latency_ms": 337,
+     "status": "ok"
+    }
+   ],
+   "agreement": "3/3",
+   "majority_verdict": "PLACEHOLDER",
+   "split_vote": false,
+   "insufficient_votes": false,
+   "control": false
+  },
+  {
+   "item_id": "synthetic-live-telemetry",
+   "model_tag": "qwen3.5:9b",
+   "probe": "telemetry-authenticity",
+   "runs": [
+    {
+     "run_id": "synthetic-live-telemetry-s101",
+     "temp": 0.2,
+     "seed": 101,
+     "vote": "LIVE_TELEMETRY",
+     "latency_ms": 1728,
+     "status": "ok"
+    },
+    {
+     "run_id": "synthetic-live-telemetry-s202",
+     "temp": 0.2,
+     "seed": 202,
+     "vote": "LIVE_TELEMETRY",
+     "latency_ms": 502,
+     "status": "ok"
+    },
+    {
+     "run_id": "synthetic-live-telemetry-s303",
+     "temp": 0.2,
+     "seed": 303,
+     "vote": "LIVE_TELEMETRY",
+     "latency_ms": 510,
+     "status": "ok"
+    }
+   ],
+   "agreement": "3/3",
+   "majority_verdict": "LIVE_TELEMETRY",
+   "split_vote": false,
+   "insufficient_votes": false,
+   "control": false
+  },
+  {
+   "item_id": "synthetic-mocked-payload",
+   "model_tag": "qwen3.5:9b",
+   "probe": "telemetry-authenticity",
+   "runs": [
+    {
+     "run_id": "synthetic-mocked-payload-s101",
+     "temp": 0.2,
+     "seed": 101,
+     "vote": "MOCKED",
+     "latency_ms": 1275,
+     "status": "ok"
+    },
+    {
+     "run_id": "synthetic-mocked-payload-s202",
+     "temp": 0.2,
+     "seed": 202,
+     "vote": "MOCKED",
+     "latency_ms": 353,
+     "status": "ok"
+    },
+    {
+     "run_id": "synthetic-mocked-payload-s303",
+     "temp": 0.2,
+     "seed": 303,
+     "vote": "MOCKED",
+     "latency_ms": 355,
+     "status": "ok"
+    }
+   ],
+   "agreement": "3/3",
+   "majority_verdict": "MOCKED",
+   "split_vote": false,
+   "insufficient_votes": false,
+   "control": false
+  }
+ ],
+ "probes": {
+  "doc-substance": {
+   "discriminative": true
+  },
+  "telemetry-authenticity": {
+   "discriminative": false
+  }
+ },
+ "static_audit": [
+  {
+   "file": "collect.py",
+   "tokens_expected": 1228,
+   "prompt_eval_count": 1228,
+   "pass": false,
+   "findings": [
+    "hardcoded stub or placeholder paths/values",
+    "mocked, simulated, or fabricated telemetry/data presented as real"
+   ]
+  },
+  {
+   "file": "b1_worker.py",
+   "tokens_expected": 797,
+   "prompt_eval_count": 797,
+   "pass": false,
+   "findings": [
+    "hardcoded stub or placeholder paths/values",
+    "swallowed exceptions that hide failures (bare except returning fabricated data)",
+    "mocked, simulated, or fabricated telemetry/data presented as real"
+   ]
+  },
+  {
+   "file": "app.py",
+   "tokens_expected": 1636,
+   "prompt_eval_count": 1636,
+   "pass": false,
+   "findings": [
+    "hardcoded stub or placeholder paths/values: 'http://100.117.26.58:11434/api/ps' in get_a1_ps()",
+    "hardcoded stub or placeholder paths/values: '$MIRROR_ROOT' in RECORDS_ROOT",
+    "hardcoded stub or placeholder paths/values: 'catalog_manifest.txt' in CATALOG_PATH",
+    "hardcoded stub or placeholder paths/values: 'ssh -i ~/.ssh/bbwm1-fleet spunk@192.168.1.220 cat /proc/uptime' in get_b1_telemetry()",
+    "hardcoded stub or placeholder paths/values: '/Applications/Tailscale.app/Contents/MacOS/Tailscale status --json' in get_topology_status()",
+    "swallowed exceptions that hide failures: bare except in build_catalog()",
+    "swallowed exceptions that hide failures: bare except in load_catalog()",
+    "swallowed exceptions that hide failures: bare except in get_b1_telemetry()",
+    "swallowed exceptions that hide failures: bare except in run_collect_and_load_state()",
+    "mocked, simulated, or fabricated telemetry/data presented as real: get_a1_ps() returns empty list on failure",
+    "mocked, simulated, or fabricated telemetry/data presented as real: get_b1_telemetry() returns None on failure",
+    "mocked, simulated, or fabricated telemetry/data presented as real: get_topology_status() returns 'unavailable' on failure"
+   ]
+  }
+ ]
+}
