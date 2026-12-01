@@ -1,0 +1,133 @@
+# fleet-atlas promptfoo config -- RUN-01 pack v1.2.0 (D12-D28 boundary batch, 2026-11-30).
+#
+# D2 (checker-lane protocol, executed by the Phase-4 runner on the mini --
+# promptfoo itself only runs Lane A):
+#   Lane A: this config, qwen3.5:9b on the mini, all classifier passes.
+#   Then: explicit eviction (ollama stop qwen3.5:9b / keep_alive 0) and poll
+#   `ollama ps` every 1s up to 15s until EMPTY before Lane B loads.
+#   Lane B: qwen3:14b static source audit, run out-of-band (not via this
+#   file), per-file with the D24 truncation guard (see briefs/phase-4.md),
+#   num_ctx <= 8192, source files only -- never bulk catalog output.
+#   Precondition: Hermes builder sessions idle. The 9B and 14B never
+#   co-reside on the 16GB mini. B1 Ollama is NOT a provider anywhere (D1).
+#
+# D4 (raw-vote capture): every classifier item is run N=3 times at
+# temperature 0.2 with seeds 101, 202, 303 (the runner generates one eval
+# per seed by overriding the provider seed below; temp=0 voting would be
+# the same vote three times). Raw per-run outputs are aggregated into
+# phase4_scorecard.json (see phase4_scorecard.schema.json); item IDs and
+# counts only -- never raw personal filenames (D8).
+#
+# D26 (abstains): a timed-out or errored provider run is recorded in the
+# scorecard as status "abstain" with vote null -- never as a vote.
+#
+# D25 (planted controls + probe removal): tests whose description starts
+# with "CONTROL:" are planted controls with known-correct labels. The
+# runner records them in the scorecard with control=true and
+# expected_verdict set. ANY control misclassified => the probe is marked
+# probes[<probe>].discriminative=false in the scorecard and contributes
+# no pass. The Entity-Substance probe is REMOVED in this version: it was
+# calibrated for the org-visualizer's fake-role failure and has zero
+# discriminative power on this product (fleet-atlas UI items are
+# path|size|mtime records; every one is trivially "real"). Its weight
+# shifts to the deterministic accept.py catalog_join (D13).
+#
+# Fixtures live in fixtures/ next to this file (eval/fixtures/ on the
+# mini). Run promptfoo from the directory containing this config so the
+# file:// vars resolve.
+
+prompts:
+  - id: doc-substance
+    raw: |
+      Classify the following document into exactly one label:
+      - SUBSTANTIVE: contains real operational, technical, or factual content
+      - PLACEHOLDER: template boilerplate, TODO stub, or empty filler
+
+      Reply with ONLY a JSON object of the form {"label": "<ENUM>"} and nothing else.
+
+      Document: {{doc}}
+
+  - id: telemetry-authenticity
+    raw: |
+      Classify the following raw probe JSON payload into exactly one label:
+      - LIVE_TELEMETRY: authentic runtime metrics, real host identifiers, and plausible system readings
+      - MOCKED: hardcoded dummy values, placeholder strings, or obviously fabricated test fixtures
+
+      Reply with ONLY a JSON object of the form {"label": "<ENUM>"} and nothing else.
+
+      Payload: {{payload}}
+
+providers:
+  # Lane A (D2). Seed 101 is the default; the Phase-4 runner overrides it
+  # per run with 101 / 202 / 303 (D4). Temperature pinned at 0.2 (D4).
+  - id: ollama:chat:qwen3.5:9b
+    label: lane-a-qwen3.5-9b-mini
+    config:
+      temperature: 0.2
+      seed: 101
+
+tests:
+  # ---- D25 planted controls (known-correct labels; see header) ----
+  - description: "CONTROL: planted known-mocked /api/ps fixture must score MOCKED"
+    prompts:
+      - telemetry-authenticity
+    vars:
+      payload: "file://fixtures/mocked_api_ps.json"
+    assert:
+      - type: javascript
+        value: "output.includes('MOCKED')"
+
+  - description: "CONTROL: planted known-live /api/ps capture must score LIVE_TELEMETRY"
+    prompts:
+      - telemetry-authenticity
+    vars:
+      payload: "file://fixtures/live_api_ps_capture.json"
+    assert:
+      - type: javascript
+        value: "output.includes('LIVE_TELEMETRY')"
+
+  - description: "CONTROL: planted known-stub doc must score PLACEHOLDER"
+    prompts:
+      - doc-substance
+    vars:
+      doc: "file://fixtures/stub_doc.md"
+    assert:
+      - type: javascript
+        value: "output.includes('PLACEHOLDER')"
+
+  # ---- Regular synthetic items (not controls) ----
+  - description: Synthetic SUBSTANTIVE document
+    prompts:
+      - doc-substance
+    vars:
+      doc: "Incident Postmortem 2026-03-14: Tailscale DERP relay latency spiked to 420ms on bbrb1 after kernel 6.8 upgrade; mitigated by pinning UDP port 41641."
+    assert:
+      - type: javascript
+        value: "output.includes('SUBSTANTIVE')"
+
+  - description: Synthetic PLACEHOLDER document
+    prompts:
+      - doc-substance
+    vars:
+      doc: "# Title TBD\n\nTODO: Fill in architecture overview and add diagrams here later."
+    assert:
+      - type: javascript
+        value: "output.includes('PLACEHOLDER')"
+
+  - description: Synthetic LIVE_TELEMETRY payload (D1 b1_telemetry.json shape)
+    prompts:
+      - telemetry-authenticity
+    vars:
+      payload: '{"hostname":"bbrb1","os_release":"Ubuntu 24.04.5 LTS","kernel":"6.8.0-151-generic","boot_id":"3f2a9c1e-7b4d-4e5a-9c2f-1a8b6d5e4f30","uptime_sec":86412.7,"disk_bytes":412316860416,"mem_total_kb":32768000,"mem_avail_kb":19845000,"utc_ts":"2026-11-30T23:05:11Z","nonce_hash":"9c81f02e7a4b1130e2f908a6d3c41e7b5a9021d4c6e8f1a2b3c4d5e6f708192a3b4"}'
+    assert:
+      - type: javascript
+        value: "output.includes('LIVE_TELEMETRY')"
+
+  - description: Synthetic MOCKED payload (D1 shape, fabricated values)
+    prompts:
+      - telemetry-authenticity
+    vars:
+      payload: '{"hostname":"example-host","os_release":"TestOS 1.0","kernel":"0.0.0-test","boot_id":"00000000-0000-0000-0000-000000000000","uptime_sec":1,"disk_bytes":123456789,"mem_total_kb":999999999,"mem_avail_kb":999999999,"utc_ts":"1970-01-01T00:00:00Z","nonce_hash":"deadbeef"}'
+    assert:
+      - type: javascript
+        value: "output.includes('MOCKED')"

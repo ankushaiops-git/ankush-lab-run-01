@@ -1,0 +1,1 @@
+{"models":[{"context_length":1,"details":{"families":["mock"],"family":"mock","format":"gguf","parameter_size":"0B","parent_model":"","quantization_level":"NONE"},"digest":"0000000000000000000000000000000000000000000000000000000000000000","expires_at":"1970-01-01T00:00:00Z","model":"test-double:0b","name":"test-double:0b","runner":"mock","size":12345,"size_vram":12345}]}
